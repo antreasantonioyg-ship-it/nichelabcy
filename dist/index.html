@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NicheLabCy — Fragrance Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#ffd264;--orange:#ff9a3c;--dark:#0a0705;--card:#0f0c08;--correct:#4caf7d;--wrong:#e05252}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-gold{0%,100%{box-shadow:0 0 20px rgba(255,210,100,0.3)}50%{box-shadow:0 0 50px rgba(255,210,100,0.7)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+body{background:var(--dark);min-height:100vh;display:flex;justify-content:center;align-items:center;font-family:'DM Sans',sans-serif;padding:20px;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,210,100,0.06) 0%,transparent 70%);pointer-events:none}
+body::after{content:'';position:fixed;bottom:-200px;left:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,154,60,0.05) 0%,transparent 70%);pointer-events:none}
+.container{width:100%;max-width:480px;animation:fadeIn 0.6s ease forwards}
+.screen{display:none}.screen.active{display:block}
+.brand{text-align:center;margin-bottom:28px}
+.brand-name{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:6px;color:var(--gold);display:block;margin-bottom:2px}
+.brand-divider{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:6px auto}
+.card{background:var(--card);border:1px solid rgba(255,210,100,0.2);padding:32px 28px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--orange),var(--gold),transparent);background-size:200% auto;animation:shimmer 3s linear infinite}
+.corner{position:absolute;width:16px;height:16px}
+.corner.tl{top:8px;left:8px;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+.corner.tr{top:8px;right:8px;border-top:1px solid var(--gold);border-right:1px solid var(--gold)}
+.corner.bl{bottom:8px;left:8px;border-bottom:1px solid var(--gold);border-left:1px solid var(--gold)}
+.corner.br{bottom:8px;right:8px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold)}
+.intro-icon{text-align:center;font-size:52px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:block}
+.intro-title{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:0.95;color:#fff;text-align:center;letter-spacing:2px;margin-bottom:6px}
+.intro-title span{color:var(--gold);display:block}
+.intro-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:rgba(255,255,255,0.45);text-align:center;margin-bottom:28px;line-height:1.6}
+.rules{background:rgba(255,210,100,0.05);border:1px solid rgba(255,210,100,0.15);padding:16px 18px;margin-bottom:24px}
+.rules-title{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:4px;color:var(--gold);margin-bottom:12px}
+.rule{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5}
+.rule:last-child{margin-bottom:0}
+.rule-icon{color:var(--gold);flex-shrink:0}
+.rewards-preview{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.rp-card{padding:12px;text-align:center}
+.rp-card.gold-card{background:linear-gradient(135deg,rgba(255,210,100,0.12),rgba(255,154,60,0.08));border:1px solid rgba(255,210,100,0.35);animation:pulse-gold 3s ease-in-out infinite}
+.rp-card.silver-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1)}
+.rp-pct{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--gold);line-height:1}
+.rp-card.silver-card .rp-pct{color:rgba(255,255,255,0.5)}
+.rp-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);display:block;margin-top:3px}
+.rp-cond{font-size:10px;color:rgba(255,210,100,0.6);font-style:italic;font-family:'Playfair Display',serif;margin-top:5px}
+.rp-card.silver-card .rp-cond{color:rgba(255,255,255,0.3)}
+.btn{width:100%;padding:16px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:5px;cursor:pointer;border:none;transition:all 0.2s ease}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--orange));color:#0a0705}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,210,100,0.4)}
+.btn-primary:disabled{opacity:0.4;cursor:default;transform:none}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.q-counter{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:4px;color:rgba(255,255,255,0.4)}
+.q-counter span{color:var(--gold)}
+.score-display{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:rgba(255,255,255,0.35)}
+.score-display span{color:var(--correct)}
+.progress-track{height:2px;background:rgba(255,255,255,0.08);margin-bottom:24px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--orange));transition:width 0.4s ease}
+.timer-wrap{display:flex;justify-content:center;margin-bottom:24px;position:relative}
+.timer-svg{transform:rotate(-90deg)}
+.timer-bg{fill:none;stroke:rgba(255,255,255,0.08);stroke-width:4}
+.timer-ring{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:0;transition:stroke 0.3s ease}
+.timer-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);line-height:1;transition:color 0.3s ease}
+.question-text{font-family:'Playfair Display',serif;font-size:17px;color:#fff;line-height:1.6;margin-bottom:6px;text-align:center;min-height:56px}
+.difficulty-badge{text-align:center;margin-bottom:20px}
+.difficulty-badge span{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.25);border:1px solid rgba(255,255,255,0.1);padding:3px 10px}
+.options{display:grid;gap:8px}
+.option{padding:14px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all 0.2s ease;text-align:left;display:flex;align-items:center;gap:12px}
+.option:hover:not(:disabled){border-color:rgba(255,210,100,0.4);background:rgba(255,210,100,0.05);color:#fff}
+.option-letter{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gold);width:18px;flex-shrink:0;opacity:0.6}
+.option.correct{background:rgba(76,175,125,0.15);border-color:var(--correct);color:#fff}
+.option.correct .option-letter{color:var(--correct)}
+.option.wrong{background:rgba(224,82,82,0.12);border-color:var(--wrong);color:rgba(255,255,255,0.5);animation:shake 0.4s ease}
+.option.wrong .option-letter{color:var(--wrong)}
+.option.dimmed{opacity:0.3}
+.option:disabled{cursor:default}
+.feedback-bar{margin-top:14px;padding:10px 14px;font-size:12px;font-style:italic;font-family:'Playfair Display',serif;opacity:0;transition:opacity 0.3s ease;min-height:40px;color:rgba(255,255,255,0.5);text-align:center}
+.feedback-bar.show{opacity:1}
+.feedback-bar.correct-fb{color:var(--correct)}
+.feedback-bar.wrong-fb{color:var(--wrong)}
+.result-icon{text-align:center;font-size:60px;margin-bottom:16px;display:block}
+.result-title{font-family:'Bebas Neue',sans-serif;font-size:46px;line-height:0.95;text-align:center;color:#fff;letter-spacing:2px;margin-bottom:8px}
+.result-title.gold-title{color:var(--gold)}
+.result-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:rgba(255,255,255,0.4);text-align:center;margin-bottom:24px;line-height:1.6}
+.score-big{text-align:center;margin-bottom:24px}
+.score-fraction{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:1;color:var(--gold);letter-spacing:4px}
+.score-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-top:4px}
+.discount-reveal{text-align:center;padding:20px;margin-bottom:20px}
+.discount-reveal.gold-bg{background:linear-gradient(135deg,rgba(255,210,100,0.12),rgba(255,154,60,0.08));border:1px solid rgba(255,210,100,0.4);animation:pulse-gold 3s ease-in-out infinite}
+.discount-reveal.silver-bg{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.12)}
+.discount-eyebrow{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:8px;display:block}
+.discount-amount{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:0.9;color:var(--gold)}
+.discount-reveal.silver-bg .discount-amount{color:rgba(255,255,255,0.6)}
+.discount-off{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;color:rgba(255,210,100,0.6);display:block;margin-bottom:8px}
+.discount-code{display:inline-block;background:rgba(0,0,0,0.3);border:1px dashed rgba(255,210,100,0.4);padding:6px 16px;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:5px;color:var(--gold);margin-top:4px}
+.discount-code-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-top:6px}
+.ig-cta{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:10px;text-decoration:none}
+.ig-gradient-icon{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ig-gradient-icon svg{width:20px;height:20px;fill:white}
+.ig-cta-text{flex:1}
+.ig-cta-main{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:#fff;display:block}
+.ig-cta-sub{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px}
+.ig-arrow{color:var(--gold);font-size:16px}
+.username-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,210,100,0.2);padding:16px;margin-bottom:8px}
+.username-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,210,100,0.6);margin-bottom:10px;display:block}
+.username-row{display:flex;gap:8px;align-items:center}
+.at-sign{font-family:'Bebas Neue',sans-serif;font-size:22px;color:rgba(255,210,100,0.4)}
+.username-input{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 12px;outline:none;transition:border 0.2s}
+.username-hint{font-size:10px;color:rgba(255,255,255,0.25);margin-top:8px;font-style:italic;font-family:'Playfair Display',serif}
+.confirm-msg{display:none;text-align:center;padding:12px;font-size:13px;color:var(--correct);font-family:'Playfair Display',serif;font-style:italic;margin-top:8px}
+.bottom-accent{height:3px;background:linear-gradient(90deg,transparent,var(--orange),var(--gold),var(--orange),transparent);background-size:200% auto;animation:shimmer 3s linear infinite;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- INTRO -->
+
+  <div id="intro-screen" class="screen active">
+    <div class="brand"><span class="brand-name">✦ NicheLabCy ✦</span><div class="brand-divider"></div></div>
+    <div class="card">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <span class="intro-icon">🧪</span>
+      <div class="intro-title">Prove Your<br><span>Nose.</span></div>
+      <p class="intro-subtitle">Only true fragrance connoisseurs pass this quiz.<br>Do you have what it takes?</p>
+      <div class="rewards-preview">
+        <div class="rp-card gold-card"><div class="rp-pct">10%</div><span class="rp-label">Off Your Order</span><div class="rp-cond">All 5 correct</div></div>
+        <div class="rp-card silver-card"><div class="rp-pct">5%</div><span class="rp-label">Off Your Order</span><div class="rp-cond">Follow + attempt</div></div>
+      </div>
+      <div class="rules">
+        <div class="rules-title">The Rules</div>
+        <div class="rule"><span class="rule-icon">⏱</span><span>15 seconds per question — no pausing, no cheating</span></div>
+        <div class="rule"><span class="rule-icon">💀</span><span>Time runs out = wrong answer. Choose fast.</span></div>
+        <div class="rule"><span class="rule-icon">🎯</span><span>5 questions. All trivia. Expert level only.</span></div>
+        <div class="rule"><span class="rule-icon">🔒</span><span>No going back. One shot only.</span></div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">I'M READY — LET'S GO</button>
+      <div class="bottom-accent"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+
+  <div id="quiz-screen" class="screen">
+    <div class="brand"><span class="brand-name">✦ NicheLabCy ✦</span><div class="brand-divider"></div></div>
+    <div class="card">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="quiz-header">
+        <div class="q-counter">Q <span id="q-num">1</span> / 5</div>
+        <div class="score-display">CORRECT: <span id="score-live">0</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="timer-wrap">
+        <svg class="timer-svg" width="80" height="80" viewBox="0 0 100 100">
+          <circle class="timer-bg" cx="50" cy="50" r="45"/>
+          <circle class="timer-ring" id="timer-ring" cx="50" cy="50" r="45"/>
+        </svg>
+        <div class="timer-text" id="timer-text">15</div>
+      </div>
+      <div class="question-text" id="question-text"></div>
+      <div class="difficulty-badge"><span id="difficulty-badge"></span></div>
+      <div class="options" id="options-container"></div>
+      <div class="feedback-bar" id="feedback-bar"></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+
+  <div id="result-screen" class="screen">
+    <div class="brand"><span class="brand-name">✦ NicheLabCy ✦</span><div class="brand-divider"></div></div>
+    <div class="card">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <span class="result-icon" id="result-icon"></span>
+      <div class="result-title" id="result-title"></div>
+      <p class="result-subtitle" id="result-subtitle"></p>
+      <div class="score-big">
+        <div class="score-fraction" id="score-fraction"></div>
+        <span class="score-label">Questions Correct</span>
+      </div>
+      <div class="discount-reveal" id="discount-box">
+        <span class="discount-eyebrow">Your Reward</span>
+        <div class="discount-amount" id="discount-amount"></div>
+        <span class="discount-off">OFF YOUR ORDER</span>
+        <div class="discount-code" id="discount-code" style="display:none"></div>
+        <span class="discount-code-label" id="discount-code-label" style="display:none"></span>
+      </div>
+
+```
+  <!-- 10% winner section -->
+  <div id="ig-winner-section" style="display:none">
+    <a href="https://www.instagram.com/NicheLabCy" target="_blank" class="ig-cta">
+      <div class="ig-gradient-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      <div class="ig-cta-text"><span class="ig-cta-main">@NICHELABCY</span><div class="ig-cta-sub">Follow us for exclusive drops & new samples</div></div>
+      <span class="ig-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- 5% follow + username section -->
+  <div id="ig-follow-section" style="display:none">
+    <a href="https://www.instagram.com/NicheLabCy" target="_blank" class="ig-cta">
+      <div class="ig-gradient-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      <div class="ig-cta-text"><span class="ig-cta-main">STEP 1 — FOLLOW @NICHELABCY</span><div class="ig-cta-sub">Tap here to follow us on Instagram first</div></div>
+      <span class="ig-arrow">→</span>
+    </a>
+    <div class="username-box">
+      <span class="username-label">Step 2 — Your Instagram Username</span>
+      <div class="username-row">
+        <div class="at-sign">@</div>
+        <input id="ig-username-input" class="username-input" type="text" placeholder="yourusername"
+          onfocus="this.style.borderColor='rgba(255,210,100,0.5)'"
+          onblur="this.style.borderColor='rgba(255,255,255,0.12)'"/>
+      </div>
+      <div class="username-hint">We'll DM you your 5% code after verifying your follow.</div>
+    </div>
+    <button class="btn btn-primary" id="submit-btn" onclick="submitUsername()">SEND MY CODE →</button>
+    <div class="confirm-msg" id="submit-confirm">✓ Got it! Check your DMs from @NicheLabCy soon 🎉</div>
+  </div>
+
+  <div class="bottom-accent"></div>
+</div>
+```
+
+  </div>
+
+</div>
+<script>
+const TELEGRAM_TOKEN='8610570455:AAFJmiUw7MOUsmFpBTRcy2X-JrtlAJkCvrI';
+const TELEGRAM_CHAT_ID='8730427364';
+const questions=[
+  {q:"Which perfume house created 'Shalimar', one of the first Oriental fragrances, in 1925?",options:["Chanel","Guerlain","Coty","Lanvin"],answer:1,difficulty:"EXPERT",feedback:"Shalimar by Guerlain (1925) — the iconic oriental, named after the gardens of Shalimar."},
+  {q:"What is the aromatic chemical compound responsible for the radiant 'soapy' note found in many classic perfumes?",options:["Linalool","Iso E Super","Hedione","Coumarin"],answer:2,difficulty:"MASTER",feedback:"Hedione — a molecule discovered in jasmine that gives a radiant, soapy-floral lift."},
+  {q:"Ambergris, a highly prized fixative in perfumery, originates from which animal?",options:["Civet cat","Musk deer","Sperm whale","Himalayan beaver"],answer:2,difficulty:"EXPERT",feedback:"Sperm whale — ambergris is a waxy substance from their digestive system. Rare and precious."},
+  {q:"Which of these is NOT a recognised olfactory family in perfumery?",options:["Fougère","Chypre","Aldehyde","Lacustrine"],answer:3,difficulty:"MASTER",feedback:"Lacustrine is not a fragrance family. The main families are Fougère, Chypre, Oriental, Fresh, and Floral."},
+  {q:"Creed's 'Aventus' contains a prominent smoky note. What raw material primarily provides it?",options:["Blackcurrant absolute","Birch tar","Ambrette seed","Labdanum"],answer:1,difficulty:"CONNOISSEUR",feedback:"Birch tar — it gives Aventus its distinctive smoky, leathery undertone beneath the pineapple top note."}
+];
+let currentQ=0,score=0,timerInterval=null,timeLeft=15,answered=false,quizDone=false;
+
+function showScreen(id){document.querySelectorAll(’.screen’).forEach(s=>s.classList.remove(‘active’));document.getElementById(id).classList.add(‘active’);window.scrollTo(0,0)}
+
+function startQuiz(){if(quizDone)return;currentQ=0;score=0;showScreen(‘quiz-screen’);loadQuestion()}
+
+function loadQuestion(){
+answered=false;timeLeft=15;
+const q=questions[currentQ];
+document.getElementById(‘q-num’).textContent=currentQ+1;
+document.getElementById(‘score-live’).textContent=score;
+document.getElementById(‘progress-fill’).style.width=((currentQ/5)*100)+’%’;
+document.getElementById(‘question-text’).textContent=q.q;
+document.getElementById(‘difficulty-badge’).textContent=q.difficulty;
+const fb=document.getElementById(‘feedback-bar’);fb.textContent=’’;fb.className=‘feedback-bar’;
+const opts=document.getElementById(‘options-container’);opts.innerHTML=’’;
+[‘A’,‘B’,‘C’,‘D’].forEach((l,i)=>{
+const btn=document.createElement(‘button’);
+btn.className=‘option’;
+btn.innerHTML=’<span class="option-letter">’+l+’</span>’+q.options[i];
+btn.onclick=()=>selectAnswer(i);
+opts.appendChild(btn);
+});
+startTimer();
+}
+
+function startTimer(){
+clearInterval(timerInterval);updateTimerUI();
+timerInterval=setInterval(()=>{timeLeft–;updateTimerUI();if(timeLeft<=0){clearInterval(timerInterval);timeExpired()}},1000);
+}
+
+function updateTimerUI(){
+const ring=document.getElementById(‘timer-ring’),text=document.getElementById(‘timer-text’);
+ring.style.strokeDashoffset=283*(1-timeLeft/15);
+const color=timeLeft<=5?’#e05252’:timeLeft<=9?’#ff9a3c’:‘var(–gold)’;
+ring.style.stroke=color;text.style.color=color;text.textContent=timeLeft;
+}
+
+function timeExpired(){
+if(answered)return;answered=true;disableOptions();showCorrectAnswer();
+const fb=document.getElementById(‘feedback-bar’);
+fb.textContent=“⏱ Time’s up! “+questions[currentQ].feedback;
+fb.className=‘feedback-bar show wrong-fb’;
+setTimeout(nextQuestion,2200);
+}
+
+function selectAnswer(index){
+if(answered)return;answered=true;clearInterval(timerInterval);
+const q=questions[currentQ];
+const opts=document.getElementById(‘options-container’).querySelectorAll(’.option’);
+const fb=document.getElementById(‘feedback-bar’);
+disableOptions();
+if(index===q.answer){score++;document.getElementById(‘score-live’).textContent=score;opts[index].classList.add(‘correct’);fb.textContent=“✓ Correct! “+q.feedback;fb.className=‘feedback-bar show correct-fb’;}
+else{opts[index].classList.add(‘wrong’);showCorrectAnswer();fb.textContent=“✗ Wrong. “+q.feedback;fb.className=‘feedback-bar show wrong-fb’;}
+setTimeout(nextQuestion,2200);
+}
+
+function showCorrectAnswer(){
+const q=questions[currentQ];
+document.getElementById(‘options-container’).querySelectorAll(’.option’).forEach((o,i)=>{
+if(i===q.answer)o.classList.add(‘correct’);else if(!o.classList.contains(‘wrong’))o.classList.add(‘dimmed’);
+});
+}
+
+function disableOptions(){document.getElementById(‘options-container’).querySelectorAll(’.option’).forEach(o=>o.disabled=true)}
+
+function nextQuestion(){currentQ++;if(currentQ>=questions.length)showResult();else loadQuestion()}
+
+function showResult(){
+quizDone=true;
+document.getElementById(‘progress-fill’).style.width=‘100%’;
+showScreen(‘result-screen’);
+const perfect=score===5;
+document.getElementById(‘result-icon’).textContent=perfect?‘🏆’:score>=3?‘🥈’:‘💧’;
+document.getElementById(‘result-title’).textContent=perfect?‘Flawless.’:score>=3?‘Well Played.’:‘Keep Learning.’;
+document.getElementById(‘result-title’).className=‘result-title’+(perfect?’ gold-title’:’’);
+document.getElementById(‘result-subtitle’).textContent=perfect?‘You are the rarest kind of fragrance connoisseur. Consider us impressed.’:score>=3?‘Solid knowledge — but perfection is just 5 correct answers away.’:‘The world of niche fragrance is vast. Follow us and grow your nose.’;
+document.getElementById(‘score-fraction’).textContent=score+’ / 5’;
+document.getElementById(‘discount-amount’).textContent=perfect?‘10%’:‘5%’;
+document.getElementById(‘discount-box’).className=’discount-reveal ’+(perfect?‘gold-bg’:‘silver-bg’);
+if(perfect){
+document.getElementById(‘discount-code’).textContent=‘NICHE10’;
+document.getElementById(‘discount-code’).style.display=‘inline-block’;
+document.getElementById(‘discount-code-label’).textContent=‘Use code at checkout’;
+document.getElementById(‘discount-code-label’).style.display=‘block’;
+document.getElementById(‘ig-winner-section’).style.display=‘block’;
+document.getElementById(‘ig-follow-section’).style.display=‘none’;
+} else {
+document.getElementById(‘discount-code’).style.display=‘none’;
+document.getElementById(‘discount-code-label’).style.display=‘none’;
+document.getElementById(‘ig-winner-section’).style.display=‘none’;
+document.getElementById(‘ig-follow-section’).style.display=‘block’;
+}
+}
+
+async function submitUsername(){
+const input=document.getElementById(‘ig-username-input’).value.trim().replace(/^@/,’’);
+if(!input){document.getElementById(‘ig-username-input’).style.borderColor=‘var(–wrong)’;setTimeout(()=>document.getElementById(‘ig-username-input’).style.borderColor=‘rgba(255,255,255,0.12)’,1000);return;}
+const btn=document.getElementById(‘submit-btn’);
+btn.disabled=true;btn.textContent=‘SENDING…’;
+document.getElementById(‘ig-username-input’).disabled=true;
+const message=‘🧪 NicheLabCy Quiz\n\nNew 5% discount request!\n👤 Instagram: @’+input+’\n📊 Score: ‘+score+’/5\n\nVerify they followed @NicheLabCy, then DM them: NICHE5’;
+try{await fetch(‘https://api.telegram.org/bot’+TELEGRAM_TOKEN+’/sendMessage’,{method:‘POST’,headers:{‘Content-Type’:‘application/json’},body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text:message})});}catch(e){}
+btn.style.display=‘none’;
+document.getElementById(‘submit-confirm’).style.display=‘block’;
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
